@@ -47,3 +47,25 @@ htmlcov/
 
 # Skill packaging
 *.skill
+
+# Secrets and credentials
+.env
+.env.local
+.env.production
+secrets/
+credentials/
+config/secrets.yaml
+*.pem
+*.key
+
+# But keep example files
+!.env.example
+
+# SSH Keys (should never be in repo)
+id_*
+!id_*.pub
+*.pem
+ssh_key*
+
+# IDE
+.vscode/settings.json
