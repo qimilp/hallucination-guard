@@ -1,0 +1,90 @@
+# Hallucination Guard 配置文件
+
+# 检测配置
+detection:
+  enabled: true
+  
+  # 各检测模块开关
+  modules:
+    factual_claim: true      # 事实声明检测
+    absolute_statement: true # 绝对化表述检测
+    specific_reference: true # 具体引用检测
+    logical_contradiction: true # 逻辑矛盾检测
+    context_deviation: true  # 上下文偏离检测
+  
+  # 置信度阈值 (0-1)
+  thresholds:
+    info: 0.8        # >80%: 正常
+    caution: 0.6     # 60-80%: 注意
+    warning: 0.3     # 30-60%: 警告
+    critical: 0.0    # <30%: 严重
+
+# 评分配置
+scoring:
+  # 各维度权重
+  weights:
+    source_reliability: 0.25      # 来源可靠性
+    verification_status: 0.30     # 可验证性
+    context_consistency: 0.20     # 上下文一致性
+    historical_accuracy: 0.15     # 历史准确性
+    uncertainty_expression: 0.10  # 不确定性表达
+
+# 干预配置
+intervention:
+  # 是否启用自动干预
+  enabled: true
+  
+  # 各级别干预策略
+  strategies:
+    caution:
+      action: "add_disclaimer"
+      template: "⚠️ 注意：此信息未经完全验证，建议您进一步核实。"
+    
+    warning:
+      action: "add_warning"
+      template: "⚠️ 警告：检测到潜在不准确信息，以下内容可能包含错误。"
+    
+    critical:
+      action: "block_and_regenerate"
+      max_retries: 3
+      escalate_after_retries: true
+
+# 验证器配置
+verifiers:
+  fact_verifier:
+    enabled: true
+    min_confidence: 0.7
+    timeout: 5  # 秒
+  
+  citation_verifier:
+    enabled: true
+    verify_urls: true
+    verify_academic: true
+    timeout: 5
+  
+  consistency_checker:
+    enabled: true
+    history_window: 10  # 检查最近N条历史
+
+# 日志配置
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "data/logs/hallucination_guard.log"
+  max_size: 10485760  # 10MB
+  backup_count: 5
+
+# 监控配置
+monitor:
+  # 实时监控
+  real_time: true
+  
+  # 批处理大小 (0=实时)
+  batch_size: 0
+  
+  # 历史记录长度
+  history_length: 100
+  
+  # 是否保存检测结果
+  save_results: true
+  results_path: "data/logs/detection_results.json"

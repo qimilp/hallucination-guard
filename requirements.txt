@@ -1,0 +1,7 @@
+# Hallucination Guard Dependencies
+# Python 3.10+ required
+
+pyyaml>=6.0
+regex>=2023.0.0
+typing-extensions>=4.5.0
+requests>=2.28.0
